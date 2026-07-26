@@ -1,0 +1,253 @@
+<html>
+<head>
+<title>TaskManager.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+TaskManager.java</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Scanner</span><span class="s2">;</span>
+
+
+<span class="s0">public class </span><span class="s1">TaskManager </span><span class="s0">implements </span><span class="s1">TaskManagerInterface </span><span class="s2">{</span>
+    <span class="s0">public void </span><span class="s1">addTask</span><span class="s2">(</span><span class="s1">User currentUser</span><span class="s2">,</span><span class="s1">Scanner scanner</span><span class="s2">)</span>
+    <span class="s2">{</span>
+        <span class="s0">while </span><span class="s2">(</span><span class="s0">true</span><span class="s2">) {</span>
+            <span class="s0">boolean </span><span class="s1">check </span><span class="s2">= </span><span class="s1">Utility</span><span class="s2">.</span><span class="s1">checkDescription</span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">);</span>
+
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">check</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;no task added yet&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s4">//ask for new task</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;enter task title:&quot;</span><span class="s2">);</span>
+            <span class="s1">String title </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Do you want to add description? (yes/no)&quot;</span><span class="s2">);</span>
+            <span class="s1">String addDesc </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+            <span class="s1">String description </span><span class="s2">= </span><span class="s3">&quot;&quot;</span><span class="s2">;</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">addDesc</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;yes&quot;</span><span class="s2">)) {</span>
+
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Enter task description:&quot;</span><span class="s2">);</span>
+                <span class="s1">description </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+            <span class="s2">}</span>
+
+            <span class="s4">// create Task object</span>
+            <span class="s1">Task task </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Task</span><span class="s2">(</span><span class="s1">title</span><span class="s2">, </span><span class="s1">description</span><span class="s2">);</span>
+
+            <span class="s0">boolean </span><span class="s1">added </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s5">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">) == </span><span class="s0">null</span><span class="s2">) {</span>
+                    <span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">add</span><span class="s2">(</span><span class="s1">task</span><span class="s2">);</span>
+                    <span class="s1">added </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+                    <span class="s0">break</span><span class="s2">;</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">added</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Task added successfully!&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Do you want to add another task? (yes/no)&quot;</span><span class="s2">);</span>
+            <span class="s1">String again </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">again</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;yes&quot;</span><span class="s2">)) {</span>
+                <span class="s0">break</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">listTasks</span><span class="s2">(</span><span class="s1">User currentUser</span><span class="s2">,</span><span class="s1">Scanner scanner</span><span class="s2">)</span>
+    <span class="s2">{</span>
+        <span class="s0">boolean </span><span class="s1">check </span><span class="s2">= </span><span class="s1">Utility</span><span class="s2">.</span><span class="s1">checkDescription</span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">);</span>
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">check</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;no task added yet&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">String again </span><span class="s2">= </span><span class="s3">&quot;yes&quot;</span><span class="s2">;</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">again</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;yes&quot;</span><span class="s2">)) {</span>
+
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;1. Display all tasks&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;2. Display to-do&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;3. Display in-progress&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;4. Display done&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;5. Exit listing&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Enter your choice:&quot;</span><span class="s2">);</span>
+
+
+            <span class="s0">int </span><span class="s1">choice</span><span class="s2">;</span>
+
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s1">choice </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Integer</span><span class="s2">(</span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">());</span>
+            <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Invalid number.&quot;</span><span class="s2">);</span>
+                <span class="s0">continue</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">choice </span><span class="s2">== </span><span class="s5">5</span><span class="s2">) {</span>
+                <span class="s0">break</span><span class="s2">;   </span><span class="s4">// exit option 2 and go back to main menu</span>
+            <span class="s2">}</span>
+
+            <span class="s0">boolean </span><span class="s1">found </span><span class="s2">= </span><span class="s0">false</span><span class="s2">;</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s5">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">) != </span><span class="s0">null</span><span class="s2">) {</span>
+
+                    <span class="s1">Task task </span><span class="s2">= </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">);</span>
+
+                    <span class="s0">if </span><span class="s2">(</span><span class="s1">choice </span><span class="s2">== </span><span class="s5">1 </span><span class="s2">||</span>
+                            <span class="s2">(</span><span class="s1">choice </span><span class="s2">== </span><span class="s5">2 </span><span class="s2">&amp;&amp; </span><span class="s1">task</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;to-do&quot;</span><span class="s2">)) ||</span>
+                            <span class="s2">(</span><span class="s1">choice </span><span class="s2">== </span><span class="s5">3 </span><span class="s2">&amp;&amp; </span><span class="s1">task</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;in-progress&quot;</span><span class="s2">)) ||</span>
+                            <span class="s2">(</span><span class="s1">choice </span><span class="s2">== </span><span class="s5">4 </span><span class="s2">&amp;&amp; </span><span class="s1">task</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;done&quot;</span><span class="s2">))) {</span>
+
+
+                        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">((</span><span class="s1">i </span><span class="s2">+ </span><span class="s5">1</span><span class="s2">) + </span><span class="s3">&quot;.&quot;</span><span class="s2">);</span>
+                        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Title: &quot; </span><span class="s2">+ </span><span class="s1">task</span><span class="s2">.</span><span class="s1">getTitle</span><span class="s2">());</span>
+                        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Description: &quot; </span><span class="s2">+ </span><span class="s1">task</span><span class="s2">.</span><span class="s1">getDescription</span><span class="s2">());</span>
+                        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Status: &quot; </span><span class="s2">+ </span><span class="s1">task</span><span class="s2">.</span><span class="s1">getStatus</span><span class="s2">());</span>
+                        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;--------------------&quot;</span><span class="s2">);</span>
+
+                        <span class="s1">found </span><span class="s2">= </span><span class="s0">true</span><span class="s2">;</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">found </span><span class="s2">&amp;&amp; </span><span class="s1">choice </span><span class="s2">!= </span><span class="s5">1</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;No tasks found.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Do you want to continue listing? (yes/no)&quot;</span><span class="s2">);</span>
+            <span class="s1">again </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">updateTask</span><span class="s2">(</span><span class="s1">User currentUser</span><span class="s2">, </span><span class="s1">Scanner scanner</span><span class="s2">)</span>
+    <span class="s2">{</span>
+        <span class="s0">boolean </span><span class="s1">check </span><span class="s2">= </span><span class="s1">Utility</span><span class="s2">.</span><span class="s1">checkDescription</span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">);</span>
+
+
+        <span class="s1">String again </span><span class="s2">= </span><span class="s3">&quot;yes&quot;</span><span class="s2">;</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">again</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;yes&quot;</span><span class="s2">)) {</span>
+            <span class="s1">Utility</span><span class="s2">.</span><span class="s1">getchoice</span><span class="s2">();</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;update:&quot;</span><span class="s2">);</span>
+            <span class="s1">Integer updatenum</span><span class="s2">;</span>
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s1">updatenum </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Integer</span><span class="s2">(</span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">());</span>
+            <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Invalid number. Please enter the correct number&quot;</span><span class="s2">);</span>
+                <span class="s0">continue</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+
+            <span class="s0">int </span><span class="s1">replacement </span><span class="s2">= </span><span class="s1">updatenum </span><span class="s2">- </span><span class="s5">1</span><span class="s2">;</span>
+
+
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;What task you want to replace?&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;1. Title&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;2. Description&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;3. Status&quot;</span><span class="s2">);</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Enter your choice:&quot;</span><span class="s2">);</span>
+
+            <span class="s1">Integer updateChoice</span><span class="s2">;</span>
+
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s1">updateChoice </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Integer</span><span class="s2">(</span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">());</span>
+            <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Invalid number.&quot;</span><span class="s2">);</span>
+                <span class="s0">continue</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">updateChoice </span><span class="s2">== </span><span class="s5">1</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Enter new title:&quot;</span><span class="s2">);</span>
+                <span class="s1">String newTitle </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+                <span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">replacement</span><span class="s2">).</span><span class="s1">setTitle</span><span class="s2">(</span><span class="s1">newTitle</span><span class="s2">);</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Title updated successfully!&quot;</span><span class="s2">);</span>
+            <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">updateChoice </span><span class="s2">== </span><span class="s5">2</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Enter new description:&quot;</span><span class="s2">);</span>
+                <span class="s1">String newDescription </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+                <span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">replacement</span><span class="s2">).</span><span class="s1">setDescription</span><span class="s2">(</span><span class="s1">newDescription</span><span class="s2">);</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Description updated successfully!&quot;</span><span class="s2">);</span>
+            <span class="s2">} </span><span class="s0">else if </span><span class="s2">(</span><span class="s1">updateChoice </span><span class="s2">== </span><span class="s5">3</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Enter new status (to-do / in-progress / done):&quot;</span><span class="s2">);</span>
+                <span class="s1">String newStatus </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+                <span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">replacement</span><span class="s2">).</span><span class="s1">setStatus</span><span class="s2">(</span><span class="s1">newStatus</span><span class="s2">);</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Status updated successfully!&quot;</span><span class="s2">);</span>
+            <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Invalid choice.&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Do you want to update another task? (yes/no)&quot;</span><span class="s2">);</span>
+            <span class="s1">again </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+
+            <span class="s0">if </span><span class="s2">(!</span><span class="s1">check</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;No task updated now&quot;</span><span class="s2">);</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+    <span class="s0">public void </span><span class="s1">deleteTask</span><span class="s2">(</span><span class="s1">User currentUser</span><span class="s2">, </span><span class="s1">Scanner scanner</span><span class="s2">)</span>
+    <span class="s2">{</span>
+        <span class="s0">boolean </span><span class="s1">check </span><span class="s2">= </span><span class="s1">Utility</span><span class="s2">.</span><span class="s1">checkDescription</span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">check</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;no task was deleted&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s1">String again </span><span class="s2">= </span><span class="s3">&quot;yes&quot;</span><span class="s2">;</span>
+
+        <span class="s0">while </span><span class="s2">(</span><span class="s1">again</span><span class="s2">.</span><span class="s1">equals</span><span class="s2">(</span><span class="s3">&quot;yes&quot;</span><span class="s2">)) {</span>
+            <span class="s1">Utility</span><span class="s2">.</span><span class="s1">getchoice</span><span class="s2">();</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;delete:&quot;</span><span class="s2">);</span>
+            <span class="s1">Integer deletenum</span><span class="s2">;</span>
+
+            <span class="s0">try </span><span class="s2">{</span>
+                <span class="s1">deletenum </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Integer</span><span class="s2">(</span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">());</span>
+            <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Invalid number. Please enter the correct number&quot;</span><span class="s2">);</span>
+                <span class="s0">continue</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s0">int </span><span class="s1">deletetask </span><span class="s2">= </span><span class="s1">deletenum </span><span class="s2">- </span><span class="s5">1</span><span class="s2">;</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">deletetask </span><span class="s2">&lt; </span><span class="s5">0 </span><span class="s2">|| </span><span class="s1">deletetask </span><span class="s2">&gt;= </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">size</span><span class="s2">())</span>
+            <span class="s2">{</span>
+                <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Invalid number. Please enter the correct number&quot;</span><span class="s2">);</span>
+                <span class="s0">continue</span><span class="s2">;</span>
+            <span class="s2">}</span>
+
+            <span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">deletetask</span><span class="s2">) = </span><span class="s0">null</span><span class="s2">;</span>
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s5">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">) == </span><span class="s0">null</span><span class="s2">) { </span><span class="s4">// found empty spot</span>
+                    <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">j </span><span class="s2">= </span><span class="s1">i </span><span class="s2">+ </span><span class="s5">1</span><span class="s2">; </span><span class="s1">j </span><span class="s2">&lt; </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">().</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">j</span><span class="s2">++) {</span>
+                        <span class="s0">if </span><span class="s2">(</span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">()[</span><span class="s1">j</span><span class="s2">] != </span><span class="s0">null</span><span class="s2">) {</span>
+                           <span class="s1">Task temp </span><span class="s2">= </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">()[</span><span class="s1">i</span><span class="s2">];</span>
+                            <span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">()[</span><span class="s1">i</span><span class="s2">] = </span><span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">()[</span><span class="s1">j</span><span class="s2">];</span>
+                           <span class="s1">currentUser</span><span class="s2">.</span><span class="s1">getTask</span><span class="s2">()[</span><span class="s1">j</span><span class="s2">] = </span><span class="s1">temp</span><span class="s2">;</span>
+                           <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Your task is deleted!!&quot;</span><span class="s2">);</span>
+                       <span class="s2">}</span>
+                    <span class="s2">}</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Do you want to delete another task? (yes/no)&quot;</span><span class="s2">);</span>
+            <span class="s1">again </span><span class="s2">= </span><span class="s1">scanner</span><span class="s2">.</span><span class="s1">nextLine</span><span class="s2">();</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+<span class="s2">}</span>
+</pre>
+</body>
+</html>
